@@ -1,0 +1,89 @@
+<!-- templates/add_patient.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Diabetic Patient</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <h2 class="mb-4">Add Diabetic Patient</h2>
+    <form action="{{ url_for('add_patient') }}" method="POST">
+
+        <!-- Patient Demographics -->
+        <div class="card mb-3">
+            <div class="card-header">Basic Information</div>
+            <div class="card-body row g-3">
+                <div class="col-md-6"><input name="name" class="form-control" placeholder="Full Name" required></div>
+                <div class="col-md-3"><input name="dob" type="date" class="form-control" required></div>
+                <div class="col-md-3">
+                    <select name="gender" class="form-select" required>
+                        <option value="">Gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="col-md-6"><input name="phone" class="form-control" placeholder="Mobile Number" required></div>
+                <div class="col-md-6"><input name="email" class="form-control" placeholder="Email (optional)"></div>
+                <div class="col-12"><input name="address" class="form-control" placeholder="Address" required></div>
+            </div>
+        </div>
+
+        <!-- Diabetes Information -->
+        <div class="card mb-3">
+            <div class="card-header">Diabetes Details</div>
+            <div class="card-body row g-3">
+                <div class="col-md-4">
+                    <select name="diabetes_type" class="form-select" required>
+                        <option value="">Type of Diabetes</option>
+                        <option>Type 1</option>
+                        <option>Type 2</option>
+                        <option>Gestational</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="col-md-4"><input name="diagnosis_date" type="date" class="form-control" placeholder="Diagnosis Date"></div>
+                <div class="col-md-4"><input name="comorbidities" class="form-control" placeholder="Comorbidities (comma-separated)"></div>
+                <div class="col-md-6"><input name="medications" class="form-control" placeholder="Current Medications"></div>
+                <div class="col-md-6"><input name="allergies" class="form-control" placeholder="Allergies"></div>
+            </div>
+        </div>
+
+        <!-- Vitals & Labs -->
+        <div class="card mb-3">
+            <div class="card-header">Vitals & Lab Data</div>
+            <div class="card-body row g-3">
+                <div class="col-md-3"><input name="height" class="form-control" placeholder="Height (cm)"></div>
+                <div class="col-md-3"><input name="weight" class="form-control" placeholder="Weight (kg)"></div>
+                <div class="col-md-3"><input name="bp" class="form-control" placeholder="Blood Pressure (e.g. 120/80)"></div>
+                <div class="col-md-3"><input name="bp_systolic" class="form-control" placeholder="BP Systolic"></div>
+                <div class="col-md-3"><input name="bp_diastolic" class="form-control" placeholder="BP Diastolic"></div>
+                <div class="col-md-3"><input name="hbA1c" class="form-control" placeholder="HbA1c (%)"></div>
+                <div class="col-md-3"><input name="fbg" class="form-control" placeholder="Fasting Glucose (mg/dL)"></div>
+                <div class="col-md-3"><input name="ppbg" class="form-control" placeholder="Post-Prandial Glucose (mg/dL)"></div>
+                <div class="col-md-3"><input name="rbs" class="form-control" placeholder="Random Blood Sugar (mg/dL)"></div>
+                <div class="col-md-3"><input name="creatinine" class="form-control" placeholder="Serum Creatinine (mg/dL)"></div>
+            </div>
+        </div>
+        <label for="date">Date of Measurement</label>
+<input type="date" name="date" class="form-control" required>
+
+        <!-- Lifestyle -->
+        <div class="card mb-3">
+            <div class="card-header">Lifestyle & Monitoring</div>
+            <div class="card-body row g-3">
+                <div class="col-md-4"><input name="diet" class="form-control" placeholder="Diet (e.g. low carb)"></div>
+                <div class="col-md-4"><input name="activity" class="form-control" placeholder="Activity Level"></div>
+                <div class="col-md-2"><input name="smoking" class="form-control" placeholder="Smoking? Y/N"></div>
+                <div class="col-md-2"><input name="alcohol" class="form-control" placeholder="Alcohol? Y/N"></div>
+            </div>
+        </div>
+
+        <div class="d-grid gap-2"><button class="btn btn-success" type="submit">Add Patient</button></div>
+    </form>
+</div>
+</body>
+</html>
+

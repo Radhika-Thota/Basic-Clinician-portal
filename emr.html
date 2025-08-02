@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>EMR Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #e6f2ff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 650px;
+      background: white;
+      margin: 60px auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #004080;
+    }
+
+    h3 {
+      margin-top: 30px;
+      color: #333;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #0077cc;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+
+    .link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #0077cc;
+      font-weight: bold;
+    }
+
+    .link:hover {
+      text-decoration: underline;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action-buttons button {
+      flex: 1;
+    }
+
+    label {
+      margin-top: 10px;
+      display: block;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2><i class="fas fa-user-md icon"></i>Welcome, Dr. {{ username }}</h2>
+
+<div class="summary">
+  <p><strong>Total Patients:</strong> {{ patient_count }}</p>
+</div>
+
+
+    <h3><i class="fas fa-user icon"></i>Select Patient</h3>
+
+    <label for="patientInput">Search Patient by ID or Name</label>
+<input list="patientList" id="patientInput" name="patientInput" placeholder="Start typing ID or name..." required>
+<datalist id="patientList">
+  {% for patient in patients %}
+    <option value="{{ patient[0] }} - {{ patient[1] }}"></option>
+  {% endfor %}
+</datalist>
+
+    <div class="action-buttons">
+  <button type="button" onclick="navigateTo('view')">View patient details</button>
+  <button type="button" onclick="navigateTo('update')">Update patient details</button>
+</div>
+
+
+    <a class="link" href="{{ url_for('add_patient') }}"><i class="fas fa-user-plus icon"></i>+ Add New Patient</a>
+    <a class="link" href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt icon"></i>Logout</a>
+  </div>
+
+  <script>
+    const patients = [
+      {% for patient in patients %}
+        { id: "{{ patient[0] }}", name: "{{ patient[1] }}" },
+      {% endfor %}
+    ];
+
+    const input = document.getElementById('patientSearch');
+    const select = document.getElementById('patientSelect');
+
+    input.addEventListener('input', function () {
+      const query = this.value.toLowerCase().trim();
+
+      // Try to match by ID or name
+      const match = patients.find(p => 
+        p.id.toLowerCase() === query || 
+        p.name.toLowerCase().includes(query)
+      );
+
+      if (match) {
+        select.value = match.id;
+      }
+    });
+
+    function navigateTo(action) {
+      const selectedId = select.value;
+      if (!selectedId) {
+        alert("Please select or enter a valid patient.");
+        return;
+      }
+
+      if (action === 'view') {
+        window.location.href = '/patient/' + selectedId;
+      } else if (action === 'update') {
+        window.location.href = '/update_patient/' + selectedId;
+      }
+    }
+  </script>
+  <script>
+function navigateTo(action) {
+  const input = document.getElementById('patientInput').value.trim();
+  if (!input) {
+    alert("Please enter or select a patient.");
+    return;
+  }
+
+  // Expected format: "12 - Priya Sharma"
+  const patientId = input.split(' - ')[0];
+
+  if (isNaN(patientId)) {
+    alert("Invalid format. Please select from the list.");
+    return;
+  }
+
+  if (action === 'view') {
+    window.location.href = '/patient/' + patientId;
+  } else if (action === 'update') {
+    window.location.href = '/update_patient/' + patientId;
+  }
+}
+</script>
+
+</body>
+</html>

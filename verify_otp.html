@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Two-Step Verification</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f8ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 380px;
+    }
+    h2 {
+      color: #007BFF;
+      margin-bottom: 10px;
+    }
+    p {
+      color: #555;
+      margin-bottom: 20px;
+    }
+    .username {
+      font-weight: bold;
+      color: #333;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover:not(:disabled) {
+      background-color: #0056b3;
+    }
+    button:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+    .countdown {
+      margin-top: 15px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome, <span class="username">{{ session['pre_otp_user'] }}</span> 👋</h2>
+    <p>Please enter the OTP sent to your registered mobile number to continue.</p>
+    <form method="POST">
+      <input type="text" name="otp" placeholder="Enter OTP here" required />
+      <button type="submit">Verify OTP</button>
+    </form>
+
+    <div class="countdown">
+      You can resend OTP in <span id="timer">60</span> seconds.
+    </div>
+
+    <form action="{{ url_for('resend_otp') }}" method="POST">
+  <button type="submit" id="resendBtn" disabled>Resend OTP</button>
+</form>
+
+  </div>
+
+  <script>
+    let countdown = 60;
+    const timerSpan = document.getElementById('timer');
+    const resendBtn = document.getElementById('resendBtn');
+
+    const interval = setInterval(() => {
+      countdown--;
+      timerSpan.textContent = countdown;
+      if (countdown <= 0) {
+        clearInterval(interval);
+        timerSpan.textContent = "0";
+        resendBtn.disabled = false;
+        resendBtn.textContent = "Resend OTP";
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
